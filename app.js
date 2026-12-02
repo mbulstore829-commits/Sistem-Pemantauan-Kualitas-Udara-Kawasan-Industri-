@@ -1,0 +1,13 @@
+const $=id=>document.getElementById(id);let mode="normal",paused=false,history=[],values=[],tick=0;
+const presets={normal:{pm25:18,pm10:31,gas:42,temp:30.5,rh:68},medium:{pm25:58,pm10:94,gas:115,temp:32.1,rh:71},high:{pm25:132,pm10:210,gas:230,temp:34.2,rh:75}};
+function setMode(m){mode=m;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));update(true)}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+$("pause").addEventListener("click",()=>{paused=!paused;$("pause").textContent=paused?"Lanjutkan simulasi":"Jeda simulasi"});
+function update(force=false){if(paused&&!force)return;tick++;let p=presets[mode],noise=()=>Math.round((Math.random()-.5)*8);let v={pm25:Math.max(0,p.pm25+noise()),pm10:Math.max(0,p.pm10+noise()*1.5),gas:Math.max(0,p.gas+noise()*2),temp:(p.temp+(Math.random()-.5)*.6).toFixed(1),rh:Math.round(p.rh+(Math.random()-.5)*4)};
+$("pm25").textContent=v.pm25;$("pm10").textContent=v.pm10;$("gas").textContent=v.gas;$("temp").textContent=v.temp;$("rh").textContent=v.rh;
+let high=mode==="high",med=mode==="medium";$("status").textContent=high?"WASPADA TINGGI":med?"WASPADA":"NORMAL";$("message").textContent=high?"Simulasi polusi tinggi: peringatan aktif.":med?"Simulasi polusi sedang: perlu pemantauan lebih dekat.":"Kondisi simulasi berada pada rentang normal.";
+$("status").style.color=high?"#bd3d3d":med?"#c17a19":"#15966d";$("light").style.background=high?"#c94343":med?"#e2a02b":"#20b982";$("light").style.boxShadow=`0 0 0 9px ${high?"#c9434322":med?"#e2a02b22":"#20b98222"}`;
+let now=new Date().toLocaleTimeString("id-ID");$("clock").textContent=now;history.unshift({now,...v,status:$("status").textContent});history=history.slice(0,10);$("history").innerHTML=history.map(x=>`<tr><td>${x.now}</td><td>${x.pm25}</td><td>${x.pm10}</td><td>${x.gas}</td><td>${x.status}</td></tr>`).join("");
+values.push(v.pm25);values=values.slice(-35);drawChart()}
+function drawChart(){let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#e6edf2";ctx.lineWidth=1;for(let i=1;i<5;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}if(values.length<2)return;let max=Math.max(150,...values);ctx.strokeStyle="#168b91";ctx.lineWidth=5;ctx.beginPath();values.forEach((v,i)=>{let x=i*w/(values.length-1),y=h-25-(v/max)*(h-50);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+setInterval(()=>update(),2200);update(true);
