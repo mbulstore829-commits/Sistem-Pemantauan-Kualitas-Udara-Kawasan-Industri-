@@ -1,11 +1,33 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo IoT Kualitas Udara</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><p class="eyebrow">SIMULASI TANPA HARDWARE • DEMO UTS</p><h1>Monitoring Kualitas Udara Kawasan Industri</h1><p>Dashboard demonstrasi — seluruh angka dihasilkan secara sintetis</p></div><span class="pill">LIVE SIMULATION</span></header>
-<main><section class="toolbar"><div><b>Mode demonstrasi dosen</b><p>Pilih skenario untuk melihat respons dashboard.</p></div><div class="buttons"><button data-mode="normal" class="active">NORMAL</button><button data-mode="medium">POLUSI SEDANG</button><button data-mode="high">POLUSI TINGGI</button></div></section>
-<section class="cards">
-<article><small>PM2.5</small><strong id="pm25">18</strong><em>µg/m³ • simulasi</em></article><article><small>PM10</small><strong id="pm10">31</strong><em>µg/m³ • simulasi</em></article><article><small>Indeks gas relatif</small><strong id="gas">42</strong><em>unit relatif, bukan ppm</em></article><article><small>Suhu / RH</small><strong><span id="temp">30.5</span>°C</strong><em><span id="rh">68</span>% kelembapan</em></article></section>
-<section class="status-panel"><div><small>STATUS SISTEM</small><h2 id="status">NORMAL</h2><p id="message">Kondisi simulasi berada pada rentang normal.</p></div><div class="status-light" id="light"></div></section>
-<section class="panel"><div class="panel-head"><div><h2>Tren PM2.5</h2><p>Grafik bergerak mengikuti skenario</p></div><span id="clock">--:--:--</span></div><canvas id="chart" width="1000" height="300"></canvas></section>
-<section class="panel"><div class="panel-head"><div><h2>Riwayat pembacaan</h2><p>Sepuluh data simulasi terakhir</p></div><button id="pause">Jeda simulasi</button></div><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>PM2.5</th><th>PM10</th><th>Gas relatif</th><th>Status</th></tr></thead><tbody id="history"></tbody></table></div></section>
-<footer>Proyek UTS • Data sintetis untuk demonstrasi antarmuka dan logika. Bukan hasil pengukuran udara nyata.</footer></main><script src="app.js"></script></body></html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demo Sistem Pemantauan Kualitas Udara IoT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><small>INDUSTRIAL ENVIRONMENT MONITORING • MODE PRESENTASI</small><h1>Dashboard Kualitas Udara</h1><p>Sistem Pemantauan Kualitas Udara Kawasan Industri Berbasis IoT</p></div>
+  <div class="head-right"><span id="connection" class="pill">SIMULASI AKTIF</span><span class="clock" id="clock">--:--:--</span></div>
+</header>
+<main>
+  <section class="demo panel">
+    <div><span class="eyebrow">KONTROL DEMONSTRASI</span><h2>Pilih kondisi lingkungan</h2><p>Tekan salah satu skenario untuk menunjukkan respons sistem kepada dosen.</p></div>
+    <div class="scenario-buttons"><button class="scenario active" data-mode="normal">NORMAL</button><button class="scenario medium" data-mode="medium">POLUSI SEDANG</button><button class="scenario high" data-mode="high">POLUSI TINGGI</button></div>
+    <div class="demo-foot"><span id="scenarioText">Skenario aktif: kondisi udara normal</span><button id="toggle" class="secondary">Jeda simulasi otomatis</button></div>
+  </section>
+  <section class="grid">
+    <article class="metric"><label>PM2.5</label><strong id="pm">--</strong><small>µg/m³ • PMS5003 (simulasi)</small></article>
+    <article class="metric"><label>Indeks Gas</label><strong id="gas">--</strong><small>nilai relatif ADC • MQ-135</small></article>
+    <article class="metric"><label>Suhu</label><strong id="temp">--</strong><small>°C • DHT22</small></article>
+    <article class="metric"><label>Kelembapan</label><strong id="hum">--</strong><small>%RH • DHT22</small></article>
+  </section>
+  <section class="status" id="status"><b>MENYIAPKAN SIMULASI</b><span>Memuat data demo...</span></section>
+  <section class="panel"><div class="panelhead"><div><span class="eyebrow">TREN PEMANTAUAN</span><h2>Grafik PM2.5</h2></div><span class="legend"><i></i> PM2.5 (µg/m³)</span></div><canvas id="chart" width="1000" height="300"></canvas><p class="note">Grafik menggunakan data buatan untuk simulasi presentasi, bukan pengukuran sensor aktual.</p></section>
+  <section class="panel"><div class="panelhead"><div><span class="eyebrow">LOG SISTEM</span><h2>Riwayat pembacaan</h2></div><button id="clear" class="secondary">Bersihkan riwayat</button></div><div class="tablewrap"><table><thead><tr><th>Waktu</th><th>PM2.5</th><th>Gas</th><th>Suhu</th><th>RH</th><th>Status</th></tr></thead><tbody id="history"></tbody></table></div></section>
+  <section class="panel explanation"><h2>Alur kerja sistem</h2><div class="steps"><div><b>1. Sensor</b><span>PMS5003, MQ-135, dan DHT22 membaca kondisi udara.</span></div><div><b>2. ESP32</b><span>Mengolah data dan membandingkan dengan ambang.</span></div><div><b>3. Dashboard</b><span>Menampilkan nilai, grafik, status, dan peringatan.</span></div></div></section>
+  <p class="disclaimer">CATATAN AKADEMIK: Mode ini adalah simulasi antarmuka tanpa hardware. Nilai dan status hanya untuk demonstrasi alur kerja. MQ-135 menghasilkan indikator gas relatif dan memerlukan kalibrasi untuk penggunaan pengukuran.</p>
+</main>
+<footer>Proyek UTS • ESP32 + PMS5003 + MQ-135 + DHT22</footer>
+<script src="app.js"></script>
+</body></html>
